@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO -->
+    <title>Maksim Kovalev — Разработка Telegram-ботов и API | Минск</title>
+    <meta name="description" content="Разработка высоконагруженных Telegram-ботов и API. Крипто-сигналы, автоматизация бизнеса. 10+ проектов. Минск." />
+    <meta name="keywords" content="разработка ботов, Telegram бот, API, крипто-бот, высокие нагрузки, Python, Aiogram, Минск" />
+    <meta name="author" content="Maksim Kovalev" />
+    
+    <!-- Open Graph / Соцсети (красивое превью ссылки) -->
+    <meta property="og:title" content="Maksim Kovalev — Разработка Telegram-ботов и API" />
+    <meta property="og:description" content="Высоконагруженные боты, крипто-сигналы, автоматизация бизнеса. 10+ проектов." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://your-site.com" />
+    <meta property="og:image" content="https://your-site.com/og-image.jpg" /> <!-- замените на свою картинку, если есть -->
+    <meta property="og:locale" content="ru_RU" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Maksim Kovalev — Разработка Telegram-ботов и API" />
+    <meta name="twitter:description" content="Высоконагруженные боты, крипто-сигналы, автоматизация бизнеса. 10+ проектов." />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== ГЛОБАЛЬНЫЙ СБРОС ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0A0A0A;
+            color: #F5F5F5;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1280px;
+            width: 100%;
+        }
+
+        /* ===== ХЕДЕР ===== */
+        .brand {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid #2A2A2A;
+            padding-bottom: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+        }
+
+        .brand-tagline {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #888888;
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            margin-bottom: 80px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #AAAAAA;
+            border: 2px solid #2A2A2A;
+            padding: 8px 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(52px, 10vw, 110px);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #6C6C6C;
+            display: block;
+        }
+
+        .hero-description {
+            font-size: clamp(18px, 2.5vw, 28px);
+            font-weight: 700;
+            color: #AAAAAA;
+            max-width: 700px;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+        }
+
+        .hero-experience {
+            font-size: 18px;
+            font-weight: 800;
+            color: #888888;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-left: 4px solid #FFFFFF;
+            padding-left: 20px;
+        }
+
+        .hero-experience strong {
+            color: #FFFFFF;
+        }
+
+        /* ===== КЕЙС ===== */
+        .case-block {
+            background: #141414;
+            border-left: 6px solid #FFFFFF;
+            padding: 40px 45px;
+            margin-bottom: 80px;
+        }
+
+        .case-label {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #888888;
+            margin-bottom: 12px;
+        }
+
+        .case-title {
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .case-sub {
+            font-size: 16px;
+            font-weight: 700;
+            color: #777777;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .case-stats {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .case-stat-item {
+            font-size: 18px;
+            font-weight: 700;
+            color: #BBBBBB;
+            letter-spacing: 0.02em;
+        }
+
+        .case-stat-item strong {
+            font-size: 32px;
+            font-weight: 900;
+            color: #FFFFFF;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* ===== ТЕХНОЛОГИИ ===== */
+        .tech-section {
+            margin-bottom: 80px;
+        }
+
+        .tech-label {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #666666;
+            margin-bottom: 20px;
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+        }
+
+        .tech-item {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: #CCCCCC;
+            text-transform: uppercase;
+            border-bottom: 3px solid #2A2A2A;
+            padding-bottom: 4px;
+        }
+
+        /* ===== ПРОЕКТЫ ===== */
+        .projects-section {
+            margin-bottom: 80px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid #2A2A2A;
+            padding-bottom: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+        }
+
+        .section-count {
+            font-size: 16px;
+            font-weight: 700;
+            color: #666666;
+            letter-spacing: 0.05em;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: #141414;
+            padding: 30px 28px;
+            border: 1px solid #242424;
+            transition: all 0.2s ease;
+        }
+
+        .project-card:hover {
+            border-color: #555555;
+            background: #1A1A1A;
+        }
+
+        .project-name {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 15px;
+            font-weight: 700;
+            color: #888888;
+            line-height: 1.4;
+            letter-spacing: 0.01em;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contact-section {
+            border-top: 2px solid #2A2A2A;
+            padding-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 700px) {
+            .contact-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .contact-info h2 {
+            font-size: 38px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            font-weight: 700;
+            color: #888888;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .contact-location {
+            font-size: 16px;
+            font-weight: 700;
+            color: #666666;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .tg-button {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #0A0A0A;
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 18px 45px;
+            text-decoration: none;
+            border: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .tg-button:hover {
+            background: #CCCCCC;
+            transform: scale(0.97);
+        }
+
+        /* ===== ФОРМА ===== */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            background: #141414;
+            border: 2px solid #2A2A2A;
+            padding: 16px 20px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #FFFFFF;
+            outline: none;
+            transition: border 0.2s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #777777;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #555555;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background: #FFFFFF;
+            color: #0A0A0A;
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 18px 30px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .contact-form button:hover {
+            background: #CCCCCC;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            border-top: 2px solid #1A1A1A;
+            padding-top: 30px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 700;
+            color: #444444;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* ===== АНИМАЦИИ ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .fade-in:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+        .fade-in:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        .fade-in:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+        .fade-in:nth-child(5) {
+            animation-delay: 0.6s;
+        }
+        .fade-in:nth-child(6) {
+            animation-delay: 0.75s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 16px;
+            }
+            .brand-name {
+                font-size: 22px;
+            }
+            .case-block {
+                padding: 25px 20px;
+            }
+            .case-stat-item strong {
+                font-size: 26px;
+            }
+            .project-card {
+                padding: 22px 18px;
+            }
+            .tg-button,
+            .contact-form button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== ХЕДЕР ===== -->
+        <header class="brand fade-in">
+            <div class="brand-name">Maksim Kovalev</div>
+            <div class="brand-tagline">Dev · API · Bots</div>
+        </header>
+
+        <!-- ===== ГЕРОЙ ===== -->
+        <section class="hero fade-in">
+            <div class="hero-badge">High‑Load · Crypto · Business</div>
+            <h1>
+                Разработка<br />
+                <span>API &amp; Telegram‑ботов</span>
+            </h1>
+            <p class="hero-description">
+                Архитектура для высоких нагрузок. 10+ проектов.<br />
+                От крипто‑сигналов до автоматизации бизнеса.
+            </p>
+            <div class="hero-experience">
+                <strong>1 год</strong> в разработке · уже <strong>10+</strong> реализованных проектов
+            </div>
+        </section>
+
+        <!-- ===== ГЛАВНЫЙ КЕЙС ===== -->
+        <section class="case-block fade-in">
+            <div class="case-label">⚡ Флагманский проект</div>
+            <div class="case-title">Крипто‑сигнальный бот</div>
+            <div class="case-sub">Анализ новостей + технические индикаторы</div>
+            <div class="case-stats">
+                <div class="case-stat-item">
+                    <strong>120+</strong>
+                    Валютных пар
+                </div>
+                <div class="case-stat-item">
+                    <strong>80%</strong>
+                    Винрейт
+                    <span style="font-size:14px; color:#666; display:block; font-weight:700;">при идеальных условиях входа</span>
+                </div>
+                <div class="case-stat-item">
+                    <strong>24/7</strong>
+                    Мониторинг новостей
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ТЕХНОЛОГИИ ===== -->
+        <section class="tech-section fade-in">
+            <div class="tech-label">Стек технологий</div>
+            <div class="tech-grid">
+                <span class="tech-item">Python</span>
+                <span class="tech-item">Aiogram</span>
+                <span class="tech-item">Django</span>
+                <span class="tech-item">FastAPI</span>
+                <span class="tech-item">PostgreSQL</span>
+                <span class="tech-item">Redis</span>
+                <span class="tech-item">Docker</span>
+                <span class="tech-item">Web3</span>
+            </div>
+        </section>
+
+        <!-- ===== ПРОЕКТЫ ===== -->
+        <section class="projects-section fade-in">
+            <div class="section-header">
+                <div class="section-title">Портфолио</div>
+                <div class="section-count">10+ проектов</div>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-name">Крипто‑сигналы</div>
+                    <div class="project-desc">120 пар · 80% винрейт · новостной анализ</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">CRM для бизнеса</div>
+                    <div class="project-desc">Telegram‑интерфейс + админка Django</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">Торговый бот</div>
+                    <div class="project-desc">Интеграция с биржами через Web3</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">Новостной агрегатор</div>
+                    <div class="project-desc">Парсинг + FastAPI + Redis кэш</div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">Бот‑менеджер задач</div>
+                    <div class="project-desc">Aiogram + PostgreSQL + уведомления</div>
+                </div>
+                <div class="project-card" style="border-color:#2A2A2A; background:transparent;">
+                    <div class="project-name" style="color:#666;">+ ещё 5+</div>
+                    <div class="project-desc">API-микросервисы, парсеры, админ‑панели</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== КОНТАКТЫ ===== -->
+        <section class="contact-section fade-in">
+            <div class="contact-info">
+                <h2>Связаться</h2>
+                <p>Обсудим ваш проект.</p>
+                <p style="font-size:16px; color:#777; margin-bottom:4px;">Бюджет и сроки — после брифа.</p>
+                <div class="contact-location">📍 Минск · работаю удалённо</div>
+                <a href="https://t.me/maksimkovalev11" target="_blank" class="tg-button">
+                    ✈ Telegram
+                </a>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <input type="text" placeholder="Ваше имя" required />
+                <input type="email" placeholder="Почта или @telegram" required />
+                <input type="text" placeholder="Тип проекта (крипто / бизнес / другое)" />
+                <textarea placeholder="Кратко опишите задачу..."></textarea>
+                <button type="submit">Отправить запрос</button>
+            </form>
+        </section>
+
+        <!-- ===== ФУТЕР ===== -->
+        <footer class="footer fade-in">
+            <span>© 2026 Maksim Kovalev · Минск</span>
+            <span>Разработка ботов · API · Высокие нагрузки</span>
+        </footer>
+
+    </div>
+
+    <!-- ===== СКРИПТ ===== -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Спасибо! Я свяжусь с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
